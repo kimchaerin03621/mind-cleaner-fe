@@ -1,0 +1,206 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: #f3f4f6;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: #1f2937;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+.title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.subtitle {
+  margin: 0.5rem 0 2rem;
+  color: #3b82f6;
+  font-weight: 600;
+  height: 1.5rem;
+}
+
+.a4-paper-container {
+  background-color: transparent;
+  aspect-ratio: 1 / 1.414;
+  height: 70vh;
+  width: calc(70vh / 1.414);
+  flex-shrink: 0;
+  min-height: 400px;
+  max-height: 900px;
+  position: relative;
+  transition: all 0.5s ease;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.a4-paper-container.hide-border {
+  box-shadow: none;
+}
+
+.three-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  pointer-events: none; /* 뒷단 3D 캔버스는 클릭 가로채지 않음 */
+}
+
+/* 텍스트 작성 오버레이 영역 */
+.a4-content-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: white; /* 3D 공간의 그림자에 겹치지 않게 순백 배경을 덮음 */
+  border: 2px dashed #e5e7eb;
+  border-radius: 8px;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  pointer-events: auto; /* 사용자가 클릭해서 타이핑해야 함 */
+}
+
+.worry-input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  resize: none;
+  outline: none;
+  font-family: inherit;
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #111827; /* 네임펜 느낌의 진한 검정 */
+  font-weight: 500;
+  text-align: left;
+}
+
+.worry-input::placeholder {
+  color: #9ca3af;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+}
+
+.worry-input:focus::placeholder {
+  opacity: 0; /* 커서 활성화 시 가운데 안내 문구 숨김 */
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none; /* 사라졌을 땐 뒤의 것을 눌러야 할 일은 없지만 혹시 모르니 없앰 */
+}
+
+/* Hand Tracker Video (구석) */
+.hand-tracker-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 200px;
+  height: 150px;
+  background-color: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+}
+
+.hand-tracker-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+.hand-tracker-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: white;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Background Toggle Button Container */
+.bg-toggle-container {
+  position: fixed;
+  top: 2rem;
+  left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  z-index: 50;
+}
+
+/* Background Toggle Button */
+.bg-toggle-btn {
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.45); /* Darker background for contrast against bright daytime skies */
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  z-index: 50;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.bg-toggle-btn:hover {
+  background: rgba(0, 0, 0, 0.6);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+}
+
+/* Color Palette Styles */
+.color-palette-container {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  display: flex;
+  gap: 0.75rem;
+  z-index: 50;
+}
+
+.color-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 6px;
+  border: 2px solid #e5e7eb;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.color-btn:hover {
+  transform: translateY(-2px);
+}
+
+.color-btn.active {
+  border-color: #3b82f6;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
+}

@@ -1,0 +1,82 @@
+.arsenal-dock-wrapper {
+  position: fixed;
+  bottom: calc(2rem + 150px + 1.5rem);
+  right: 2rem;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 100;
+}
+
+.arsenal-dock-container {
+  width: 100%;
+  height: 120px;
+  background-color: #a3a3a3; /* 요청한 레퍼런스 이미지의 회색 계열 */
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) inset, 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, border 0.2s ease;
+}
+
+/* 마우스나 손이 근처에 왔을 때 하이라이트 용도 클래스 */
+.arsenal-dock-container.highlight {
+  transform: scale(1.05);
+  border: 4px solid #3b82f6;
+}
+
+.arsenal-dock-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mock-plane-icon {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  /* 살짝 투명도를 섞거나 하얀색 채우기를 주어도 좋음 */
+  fill: #ffffff;
+  stroke: #111827;
+  filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2));
+}
+
+.empty-hint {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #4b5563;
+  font-size: 0.8rem;
+}
+
+.arsenal-dock-count {
+  margin-top: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.fly-all-button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.fly-all-button:hover {
+  background-color: #2563eb;
+  transform: scale(1.05);
+}
